@@ -19,22 +19,17 @@ class CreateMesombTables extends Migration
                 $table->uuid('id')->primary();
 
                 // Pre Requent Data
-                $table->enum('service', config('mesomb.services'));
+                $table->string('service');
                 $table->boolean('fees')->default(true);
                 $table->string('payer');
                 $table->float('amount');
                 $table->text('message')->nullable();
-                $table->enum(
-                    'currency',
-                    config('mesomb.currencies')
-                )->default(
-                    config('mesomb.currencies')[0]
-                );
+                $table->string('currency', 3);
                 $table->string('redirect')->nullable();
 
                 // Post Request
                 $table->boolean('success')->default(false);
-                $table->enum('status', ['FAIL', 'SUCCESS'])->nullable();
+                $table->string('status', 25)->nullable();
 
                 if (config('mesomb.uses_uuid')) {
                     $table->nullableUuidMorphs('payable');
