@@ -1,0 +1,13 @@
+# Changelog
+
+## [1.8.0](https://github.com/Stephan-MC/laravel-pay/compare/1.7.0...v1.8.0) (2026-12-14)
+
+
+### Features
+
+* Added release-please for auto-deployments ([5700eb4](https://github.com/Stephan-MC/laravel-pay/commit/5700eb492c22f3c4ba78e5df1c2f2989af3bcc6c))
+
+
+### Miscellaneous Chores
+
+* Changed package name ([21ef3bf](https://github.com/Stephan-MC/laravel-pay/commit/21ef3bfc865b6dc98775436a9efbf3a4d46530c4))
