@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/Stephan-MC/laravel-pay/compare/v1.8.0...v1.9.0) (2026-12-14)
+
+
+### Features
+
+* Mesomb now automatically detects mode and sends the currency conversion ([3ed10bc](https://github.com/Stephan-MC/laravel-pay/commit/3ed10bc396625717294d526163c78cd7b56426ac))
+
 ## [1.8.0](https://github.com/Stephan-MC/laravel-pay/compare/1.7.0...v1.8.0) (2026-12-14)
 
 
