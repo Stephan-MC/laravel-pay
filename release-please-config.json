@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/refs/heads/main/schemas/config.json",
+  "bootstrap-sha": "163eb520abdd5a7ff64a40ce4ea7af9adc2037a9",
+  "release-type": "php",
+  "packages": {
+    ".": {
+      "release-type": "php",
+      "changelog-path": "CHANGELOG.md"
+    }
+  },
+  "plugins": []
+}
