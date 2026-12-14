@@ -2,6 +2,10 @@
 
 namespace Hachther\MeSomb\Operation\Payment;
 
+use Hachther\MeSomb\Exceptions\InvalidClientRequestException;
+use Hachther\MeSomb\Exceptions\PermissionDeniedException;
+use Hachther\MeSomb\Exceptions\ServerException;
+use Hachther\MeSomb\Exceptions\ServiceNotFoundException;
 use Hachther\MeSomb\Helper\HandleExceptions;
 use Hachther\MeSomb\Helper\PaymentData;
 use Hachther\MeSomb\Helper\RecordTransaction;
@@ -38,36 +42,29 @@ class Collect
 
     /**
      * Your service application key on MeSomb
-     *
-     * @var string $applicationKey
      */
     private string $applicationKey;
 
     /**
      * Your access key provided by MeSomb
-     *
-     * @var string $accessKey
      */
     private string $accessKey;
 
     /**
      * Your secret key provided by MeSomb
-     *
-     * @var string $secretKey
      */
     private string $secretKey;
 
-
     /**
-     * @param string $payer the account number to collect from
-     * @param int $amount amount to collect
-     * @param string $service MTN, ORANGE, AIRTEL
-     * @param string $country country CM, NE
-     * @param string $currency code of the currency of the amount
-     * @param bool $fees if you want MeSomb to deduct he fees in the collected amount
-     * @param bool $conversion In case of foreign currently defined if you want to rely on MeSomb to convert the amount in the local currency
-     * @param string|null $message Message to include in the transaction
-     * @param string|null $redirect Where to redirect after the payment
+     * @param  string  $payer  the account number to collect from
+     * @param  int  $amount  amount to collect
+     * @param  string  $service  MTN, ORANGE, AIRTEL
+     * @param  string  $country  country CM, NE
+     * @param  string  $currency  code of the currency of the amount
+     * @param  bool  $fees  if you want MeSomb to deduct he fees in the collected amount
+     * @param  bool  $conversion  In case of foreign currently defined if you want to rely on MeSomb to convert the amount in the local currency
+     * @param  string|null  $message  Message to include in the transaction
+     * @param  string|null  $redirect  Where to redirect after the payment
      */
     public function __construct(
         string $payer,
@@ -112,7 +109,7 @@ class Collect
     /**
      * Save Collect before request.
      *
-     * @param array $data
+     * @param  array  $data
      */
     protected function savePayment($data): array
     {
@@ -132,15 +129,17 @@ class Collect
         $data = [
             'service' => $this->service,
             'country' => $this->country,
-            'amount'  => $this->amount,
-            'payer'   => $this->payer,
-            'fees'    => $this->fees,
-            'currency'=> $this->currency,
+            'amount' => $this->amount,
+            'payer' => $this->payer,
+            'fees' => $this->fees,
+            'currency' => $this->currency,
             'message' => $this->message,
-            'redirect'=> $this->redirect,
-            'customer'=> $this->customer,
-            'location'=> $this->location,
-            'product'=> $this->product,
+            'redirect' => $this->redirect,
+            'customer' => $this->customer,
+            'location' => $this->location,
+            'product' => $this->product,
+            'conversion' => $this->conversion,
+            'mode' => config('mesomb.mode'),
         ];
 
         return array_filter($this->savePayment($data), fn ($val) => ! is_null($val));
@@ -149,11 +148,10 @@ class Collect
     /**
      * Send Collect Request.
      *
-     * @return PaymentModel|null
-     * @throws \Hachther\MeSomb\Exceptions\InvalidClientRequestException
-     * @throws \Hachther\MeSomb\Exceptions\PermissionDeniedException
-     * @throws \Hachther\MeSomb\Exceptions\ServerException
-     * @throws \Hachther\MeSomb\Exceptions\ServiceNotFoundException
+     * @throws InvalidClientRequestException
+     * @throws PermissionDeniedException
+     * @throws ServerException
+     * @throws ServiceNotFoundException
      */
     public function pay(): ?PaymentModel
     {
@@ -161,12 +159,12 @@ class Collect
         $data['source'] = 'Laravel/v'.\app()->version();
         $ip = request()->ip();
         if (empty($data['location'])) {
-            $data['location'] = array(
-                'ip' => $ip
-            );
+            $data['location'] = [
+                'ip' => $ip,
+            ];
         }
         $nonce = Signature::nonceGenerator();
-        $date = new \DateTime();
+        $date = new \DateTime;
         $url = $this->generateURL();
 
         $credentials = ['accessKey' => $this->accessKey, 'secretKey' => $this->secretKey];
@@ -184,7 +182,7 @@ class Collect
 
         $response = Http::withHeaders($headers)
             ->timeout(config('mesomb.timeout'));
-        if (!config('mesomb.ssl_verify')) {
+        if (! config('mesomb.ssl_verify')) {
             $response = $response->withoutVerifying();
         }
         $response = $response->post($url, $data);
@@ -201,9 +199,7 @@ class Collect
     /**
      * Record Response to DATABAase.
      *
-     * @param array|json $response
-     *
-     * @return void
+     * @param  array|json  $response
      */
     protected function recordPayment($response, string $nonce): void
     {
@@ -217,7 +213,7 @@ class Collect
     /**
      * Details on the customer performing the payment. This will help MeSomb to build for you analytics based on customer (Example: Top N customers)
      *
-     * @param array<string, string> $customer = {'email': string, 'phone': string, 'town': string, 'region': string, 'country': string, 'first_name': string, 'last_name': string, 'address': string
+     * @param  array<string, string>  $customer  = {'email': string, 'phone': string, 'town': string, 'region': string, 'country': string, 'first_name': string, 'last_name': string, 'address': string
      */
     public function setCustomer(array $customer): void
     {
@@ -227,8 +223,7 @@ class Collect
     /**
      * Location for where the transaction was done. This will help MeSomb to build for you location based analytics based on customer (Example: transactions per region)
      *
-     * @param array<string, string> $location {'town': string, 'region': string, 'country': string}
-     * @return void
+     * @param  array<string, string>  $location  {'town': string, 'region': string, 'country': string}
      */
     public function setLocation(array $location): void
     {
@@ -238,7 +233,7 @@ class Collect
     /**
      * Give details on the product purchase will help for product-based analytics
      *
-     * @param array $product {'id': string, 'name': string, 'category': string }
+     * @param  array  $product  {'id': string, 'name': string, 'category': string }
      * @return void
      */
     public function setProduct(array $product)
@@ -249,18 +244,21 @@ class Collect
     public function setApplicationKey(string $applicationKey): Collect
     {
         $this->applicationKey = $applicationKey;
+
         return $this;
     }
 
     public function setAccessKey(string $accessKey): Collect
     {
         $this->accessKey = $accessKey;
+
         return $this;
     }
 
     public function setSecretKey(string $secretKey): Collect
     {
         $this->secretKey = $secretKey;
+
         return $this;
     }
 }
