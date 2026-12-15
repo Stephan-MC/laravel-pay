@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.10.0](https://github.com/Stephan-MC/laravel-pay/compare/v1.9.3...v1.10.0) (2026-12-15)
+
+
+### Features
+
+* Add missing MeSomb error exceptions and complete docblocks ([61d8f8b](https://github.com/Stephan-MC/laravel-pay/commit/61d8f8be3ec68b504c4919361b6a64a1a0f15b79))
+
+
+### Bug Fixes
+
+* Cast response to array in Collect::recordPayment ([4ab610a](https://github.com/Stephan-MC/laravel-pay/commit/4ab610a737f3c559ef3f1c2fca514a483487971a))
+
 ## [1.9.3](https://github.com/Stephan-MC/laravel-pay/compare/v1.9.2...v1.9.3) (2026-12-15)
 
 
