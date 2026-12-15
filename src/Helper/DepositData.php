@@ -29,9 +29,8 @@ trait DepositData
     /**
      * Modify receiver.
      *
-     * @param int|string $value
-     *
-     * @return Hachther\MeSomb\Payment
+     * @param  int|string  $value
+     * @return self
      */
     public function receiver($value)
     {
@@ -43,9 +42,8 @@ trait DepositData
     /**
      * Same as receiver.
      *
-     * @param string $value
-     *
-     * @return void
+     * @param  string  $value
+     * @return self
      */
     public function phone($value)
     {
@@ -55,9 +53,8 @@ trait DepositData
     /**
      * Modify Amount.
      *
-     * @param int|string $value
-     *
-     * @return Hachther\MeSomb\Payment
+     * @param  int|string  $value
+     * @return self
      */
     public function amount($value)
     {
@@ -69,9 +66,8 @@ trait DepositData
     /**
      * Modify Service.
      *
-     * @param string $value
-     *
-     * @return Hachther\MeSomb\Payment
+     * @param  string  $value
+     * @return self
      */
     public function service($value)
     {
