@@ -8,7 +8,6 @@ use Hachther\MeSomb\Helper\RecordTransaction;
 use Hachther\MeSomb\Model\Deposit as DepositModel;
 use Hachther\MeSomb\Operation\Signature;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Http;
 
 class Deposit
@@ -84,7 +83,6 @@ class Deposit
     {
         $version = config('mesomb.version');
         $host = config('mesomb.host');
-        $locale = App::currentLocale() == 'fr' ? 'fr' : 'en';
 
         return "{$host}/{$version}/payment/deposit/";
     }
