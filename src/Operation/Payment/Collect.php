@@ -195,11 +195,11 @@ class Collect
     /**
      * Record Response to DATABAase.
      *
-     * @param  array|json  $response
+     * @param  array|object  $response
      */
     protected function recordPayment($response, string $nonce): void
     {
-        $data = Arr::only($response, ['status', 'success', 'message']);
+        $data = Arr::only((array) $response, ['status', 'success', 'message']);
 
         $this->paymentModel->update($data);
 
