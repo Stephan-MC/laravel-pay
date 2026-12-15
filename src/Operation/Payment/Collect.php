@@ -12,7 +12,6 @@ use Hachther\MeSomb\Helper\RecordTransaction;
 use Hachther\MeSomb\Model\Payment as PaymentModel;
 use Hachther\MeSomb\Operation\Signature;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Http;
 
 class Collect
@@ -99,9 +98,8 @@ class Collect
     {
         $version = config('mesomb.version');
         $host = config('mesomb.host');
-        $locale = App::currentLocale() == 'fr' ? 'fr' : 'en';
 
-        return "{$host}/{$locale}/api/{$version}/payment/collect/";
+        return "{$host}/{$version}/payment/deposit/";
     }
 
     /**
