@@ -10,7 +10,7 @@ return [
     /*
      * MeSomb Service Host
      */
-    'host' => env('MESOMB_API_HOST', 'https://mesomb.hachther.com'),
+    'host' => env('MESOMB_API_HOST', 'https://api.mesomb.com'),
 
     /*
      * MeSomb Application Key

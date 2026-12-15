@@ -86,7 +86,7 @@ class Deposit
         $host = config('mesomb.host');
         $locale = App::currentLocale() == 'fr' ? 'fr' : 'en';
 
-        return "{$host}/{$locale}/api/{$version}/payment/deposit/";
+        return "{$host}/{$version}/payment/deposit/";
     }
 
     /**
