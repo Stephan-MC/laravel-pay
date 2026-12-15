@@ -2,7 +2,7 @@
     "name": "laracrafz/laravel-mesomb",
     "description": "A laravel wrapper on top of Mesomb Payment API",
     "license": "MIT",
-    "version": "1.9.2",
+    "version": "1.9.3",
     "authors": [
         {
             "name": "Hachther LLC",

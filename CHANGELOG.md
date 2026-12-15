@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.9.3](https://github.com/Stephan-MC/laravel-pay/compare/v1.9.2...v1.9.3) (2026-12-15)
+
+
+### Bug Fixes
+
+* Adjusted return types of some classes ([949238c](https://github.com/Stephan-MC/laravel-pay/commit/949238c48d1090c664b09ddf930160f080719b00))
+* Logged custom mesomb responses ([47664cc](https://github.com/Stephan-MC/laravel-pay/commit/47664ccb493b7528ab5ffb38331e3f8196500f44))
+* Removed unused $locale in url generation ([f1b8905](https://github.com/Stephan-MC/laravel-pay/commit/f1b89059d46c77511da69f890a76a234953898a1))
+
+
+### Miscellaneous Chores
+
+* Updated packages to ease development ([e70d670](https://github.com/Stephan-MC/laravel-pay/commit/e70d6702f580f5698774b67bd2f58f1110e1413e))
+
 ## [1.9.2](https://github.com/Stephan-MC/laravel-pay/compare/v1.9.1...v1.9.2) (2026-12-15)
 
 
