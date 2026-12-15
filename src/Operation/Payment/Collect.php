@@ -81,8 +81,6 @@ class Collect
         $this->secretKey = config('mesomb.secret_key');
         $this->accessKey = config('mesomb.access_key');
 
-        $this->generateURL();
-
         $this->payer = trim($payer, '+');
         $this->amount = $amount;
         $this->service = $service;
