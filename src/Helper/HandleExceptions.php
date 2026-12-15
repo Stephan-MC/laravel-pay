@@ -38,11 +38,13 @@ trait HandleExceptions
      */
     public function handleException(Response $response): void
     {
-        if (!config('mesomb.throw_exceptions')) {
+        if (! config('mesomb.throw_exceptions')) {
             return;
         }
 
-        $body = (object)$response->json();
+        \Log::info('Mesomb Respnose Data:', ['headers' => $response->headers(), 'body' => $response->json()]);
+
+        $body = (object) $response->json();
 
         switch ($response->status()) {
             case 404:
