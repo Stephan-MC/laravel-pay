@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.9.1](https://github.com/Stephan-MC/laravel-pay/compare/v1.9.0...v1.9.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* Removed tighly-coupled enum columns in Mesomb ([1f6543d](https://github.com/Stephan-MC/laravel-pay/commit/1f6543d3f42bafdec240bb73a630b964761cb6e0))
+* Removed unused $this-&gt;generateUrl form Collect/Deposit ([c67bc13](https://github.com/Stephan-MC/laravel-pay/commit/c67bc13592a3d36f18b083f2171f81ea458f5555))
+
 ## [1.9.0](https://github.com/Stephan-MC/laravel-pay/compare/v1.8.0...v1.9.0) (2026-12-14)
 
 
