@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.2](https://github.com/Stephan-MC/laravel-pay/compare/v1.9.1...v1.9.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* Updated Mesomb host to point to new api ([1a85627](https://github.com/Stephan-MC/laravel-pay/commit/1a85627697070d599d7afeecb9382b3cf09ebc2a))
+
 ## [1.9.1](https://github.com/Stephan-MC/laravel-pay/compare/v1.9.0...v1.9.1) (2026-12-15)
 
 
