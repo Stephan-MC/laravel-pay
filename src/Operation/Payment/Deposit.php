@@ -7,6 +7,7 @@ use Hachther\MeSomb\Helper\PaymentData;
 use Hachther\MeSomb\Helper\RecordTransaction;
 use Hachther\MeSomb\Model\Deposit as DepositModel;
 use Hachther\MeSomb\Operation\Signature;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Http;
 
@@ -47,6 +48,11 @@ class Deposit
      * Deposit Model.
      */
     protected DepositModel $depositModel;
+
+    /**
+     * Owner model initiating the deposit.
+     */
+    protected ?Model $owner = null;
 
     /**
      * @param  string  $receiver  receiver account (in the local phone number)
@@ -94,7 +100,9 @@ class Deposit
      */
     protected function saveDeposit($data): array
     {
-        $this->depositModel = DepositModel::create($data);
+        $this->depositModel = $this->owner
+            ? $this->owner->deposits()->create($data)
+            : DepositModel::create($data);
 
         return $data;
     }
@@ -207,6 +215,13 @@ class Deposit
     public function setProduct(array $product)
     {
         $this->product = $product;
+    }
+
+    public function for(Model $owner): Deposit
+    {
+        $this->owner = $owner;
+
+        return $this;
     }
 
     public function setApplicationKey(string $applicationKey): void

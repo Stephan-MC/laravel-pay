@@ -3,29 +3,25 @@
 namespace Hachther\MeSomb\Helper;
 
 use Hachther\MeSomb\Builder\PaymentBuilder;
+use Hachther\MeSomb\Model\Payment;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 trait HasPayments
 {
     /**
      * Model Collect.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     * @return MorphMany
      */
     public function payments()
     {
-        return $this->morphMany('Hachther\MeSomb\Model\Payment', 'payable');
+        return $this->morphMany(Payment::class, 'payable');
     }
 
     /**
      * Make Collect.
-     *
-     * @param string|null $payer
-     * @param float|int|null $amount
-     * @param string|null $service
-     *
-     * @return PaymentBuilder
      */
-    public function payment(string $payer = null, float|int $amount = null, string $service = null): PaymentBuilder
+    public function payment(?string $payer = null, float|int|null $amount = null, ?string $service = null): PaymentBuilder
     {
         return new PaymentBuilder($this, $payer, $amount, $service);
     }

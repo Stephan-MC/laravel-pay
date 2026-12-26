@@ -32,14 +32,10 @@ class DepositBuilder
      */
     public function pay()
     {
-        $deposit = (new Deposit(
+        return (new Deposit(
             $this->receiver,
             $this->amount,
             $this->service
-        ))->pay();
-
-        $this->owner->deposits()->save($deposit);
-
-        return $deposit;
+        ))->for($this->owner)->pay();
     }
 }
