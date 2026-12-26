@@ -3,7 +3,9 @@
 namespace Hachther\MeSomb\Builder;
 
 use Hachther\MeSomb\Helper\PaymentData;
+use Hachther\MeSomb\Model\Payment;
 use Hachther\MeSomb\Operation\Payment\Collect;
+use Illuminate\Database\Eloquent\Model;
 
 class PaymentBuilder
 {
@@ -12,7 +14,7 @@ class PaymentBuilder
     /**
      * Collect Owner Model.
      *
-     * @var Illuminate\Database\Eloquent\Model
+     * @var Model
      */
     protected $owner;
 
@@ -43,11 +45,11 @@ class PaymentBuilder
     /**
      * Make Model Collect.
      *
-     * @return \Hachther\MeSomb\Model\Payment
+     * @return Payment
      */
     public function pay()
     {
-        $payment = (new Collect(
+        return (new Collect(
             $this->payer,
             $this->amount,
             $this->service,
@@ -57,10 +59,6 @@ class PaymentBuilder
             $this->conversion,
             $this->message,
             $this->redirect
-        ))->pay();
-
-        $this->owner->payments()->save($payment);
-
-        return $payment;
+        ))->for($this->owner)->pay();
     }
 }

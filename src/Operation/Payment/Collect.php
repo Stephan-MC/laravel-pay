@@ -11,6 +11,7 @@ use Hachther\MeSomb\Helper\PaymentData;
 use Hachther\MeSomb\Helper\RecordTransaction;
 use Hachther\MeSomb\Model\Payment;
 use Hachther\MeSomb\Operation\Signature;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Http;
 
@@ -38,6 +39,11 @@ class Collect
      * @var null|Payment
      */
     protected $model;
+
+    /**
+     * Owner model initiating the payment.
+     */
+    protected ?Model $owner = null;
 
     /**
      * Your service application key on MeSomb
@@ -109,7 +115,9 @@ class Collect
      */
     protected function savePayment($data): array
     {
-        $this->model = Payment::create($data);
+        $this->model = $this->owner
+            ? $this->owner->payments()->create($data)
+            : Payment::create($data);
 
         $data['reference'] = $this->reference ?? $this->model->id;
         $this->request_id = $this->request_id ?? $this->model->id;
@@ -244,6 +252,13 @@ class Collect
     public function setProduct(array $product)
     {
         $this->product = $product;
+    }
+
+    public function for(Model $owner): Collect
+    {
+        $this->owner = $owner;
+
+        return $this;
     }
 
     public function setApplicationKey(string $applicationKey): Collect

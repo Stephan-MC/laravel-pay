@@ -3,28 +3,25 @@
 namespace Hachther\MeSomb\Helper;
 
 use Hachther\MeSomb\Builder\DepositBuilder;
+use Hachther\MeSomb\Model\Deposit;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 trait HasDeposits
 {
     /**
      * Model Deposits.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     * @return MorphMany
      */
     public function deposits()
     {
-        return $this->morphMany('Hachther\MeSomb\Model\Deposit', 'depositable');
+        return $this->morphMany(Deposit::class, 'depositable');
     }
 
     /**
      * Make Deposit.
-     *
-     * @param string|null $receiver
-     * @param float|int|null $amount
-     *
-     * @return DepositBuilder
      */
-    public function deposit(string $receiver = null, float|int $amount = null, string $service = null): DepositBuilder
+    public function deposit(?string $receiver = null, float|int|null $amount = null, ?string $service = null): DepositBuilder
     {
         return new DepositBuilder($this, $receiver, $amount, $service);
     }
