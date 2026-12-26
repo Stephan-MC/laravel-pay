@@ -10,7 +10,24 @@ permissions:
   pull-requests: write
 
 jobs:
+  pint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Fix code style with Laravel Pint
+        uses: aglipanci/laravel-pint-action@v2.6.0
+
+      - name: Commit style fixes
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "style: fix code style with Laravel Pint"
+
   release-please:
+    needs: pint
     runs-on: ubuntu-latest
     steps:
       - uses: googleapis/release-please-action@v5
