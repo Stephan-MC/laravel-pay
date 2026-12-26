@@ -2,6 +2,8 @@
 
 namespace Hachther\MeSomb\Helper;
 
+use Hachther\MeSomb\Payment;
+
 trait PaymentData
 {
     /**
@@ -95,9 +97,8 @@ trait PaymentData
     /**
      * Modify Payer.
      *
-     * @param int|string $value
-     *
-     * @return \Hachther\MeSomb\Payment
+     * @param  int|string  $value
+     * @return \Hachther\MeSomb\Model\Payment
      */
     public function payer($value)
     {
@@ -109,9 +110,8 @@ trait PaymentData
     /**
      * Same as payer.
      *
-     * @param string $value
-     *
-     * @return \Hachther\MeSomb\Payment
+     * @param  string  $value
+     * @return \Hachther\MeSomb\Model\Payment
      */
     public function phone($value)
     {
@@ -121,9 +121,8 @@ trait PaymentData
     /**
      * Modify Amount.
      *
-     * @param int|string $value
-     *
-     * @return \Hachther\MeSomb\Payment
+     * @param  int|string  $value
+     * @return \Hachther\MeSomb\Model\Payment
      */
     public function amount($value)
     {
@@ -135,9 +134,8 @@ trait PaymentData
     /**
      * Modify Reference.
      *
-     * @param string $value
-     *
-     * @return \Hachther\MeSomb\Payment
+     * @param  string  $value
+     * @return Payment
      */
     public function reference($value)
     {
@@ -149,9 +147,8 @@ trait PaymentData
     /**
      * Modify Message.
      *
-     * @param string $value
-     *
-     * @return \Hachther\MeSomb\Payment
+     * @param  string  $value
+     * @return Payment
      */
     public function message($value)
     {
@@ -163,9 +160,8 @@ trait PaymentData
     /**
      * Modify Currency.
      *
-     * @param string $value
-     *
-     * @return \Hachther\MeSomb\Payment
+     * @param  string  $value
+     * @return Payment
      */
     public function currency($value)
     {
@@ -177,9 +173,8 @@ trait PaymentData
     /**
      * Modify Service.
      *
-     * @param string $value
-     *
-     * @return \Hachther\MeSomb\Payment
+     * @param  string  $value
+     * @return Payment
      */
     public function service($value)
     {
@@ -191,9 +186,8 @@ trait PaymentData
     /**
      * Modify Fees.
      *
-     * @param string $value
-     *
-     * @return \Hachther\MeSomb\Payment
+     * @param  string  $value
+     * @return Payment
      */
     public function fees($value)
     {
@@ -205,9 +199,8 @@ trait PaymentData
     /**
      * Modify Request ID.
      *
-     * @param string $value
-     *
-     * @return \Hachther\MeSomb\Payment
+     * @param  string  $value
+     * @return Payment
      */
     public function requestID($value)
     {
