@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.10.1](https://github.com/Stephan-MC/laravel-pay/compare/v1.10.0...v1.10.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* Addressed polimorphic issue with payments ([32ed001](https://github.com/Stephan-MC/laravel-pay/commit/32ed0015703ec36610ab040aca512dc488c84c4d))
+* Little typo fixes ([5ad8910](https://github.com/Stephan-MC/laravel-pay/commit/5ad89107a901b3ebbd2005826d6583fb6f10f3b3))
+
 ## [1.10.0](https://github.com/Stephan-MC/laravel-pay/compare/v1.9.3...v1.10.0) (2026-12-15)
 
 
