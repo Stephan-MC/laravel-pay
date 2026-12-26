@@ -9,7 +9,7 @@ use Hachther\MeSomb\Exceptions\ServiceNotFoundException;
 use Hachther\MeSomb\Helper\HandleExceptions;
 use Hachther\MeSomb\Helper\PaymentData;
 use Hachther\MeSomb\Helper\RecordTransaction;
-use Hachther\MeSomb\Model\Payment as PaymentModel;
+use Hachther\MeSomb\Model\Payment;
 use Hachther\MeSomb\Operation\Signature;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Http;
@@ -35,9 +35,9 @@ class Collect
     /**
      * Collect Model.
      *
-     * @var null|PaymentModel
+     * @var null|Payment
      */
-    protected $paymentModel;
+    protected $model;
 
     /**
      * Your service application key on MeSomb
@@ -109,10 +109,10 @@ class Collect
      */
     protected function savePayment($data): array
     {
-        $this->paymentModel = PaymentModel::create($data);
+        $this->model = Payment::create($data);
 
-        $data['reference'] = $this->reference ?? $this->paymentModel->id;
-        $this->request_id = $this->request_id ?? $this->paymentModel->id;
+        $data['reference'] = $this->reference ?? $this->model->id;
+        $this->request_id = $this->request_id ?? $this->model->id;
 
         return $data;
     }
@@ -149,7 +149,7 @@ class Collect
      * @throws ServerException
      * @throws ServiceNotFoundException
      */
-    public function pay(): ?PaymentModel
+    public function pay(): ?Payment
     {
         $data = $this->prepareData();
         $data['source'] = 'Laravel/v'.\app()->version();
@@ -173,7 +173,7 @@ class Collect
             'Content-Type' => 'application/json',
             'X-MeSomb-Application' => $this->applicationKey,
             'X-MeSomb-OperationMode' => config('mesomb.mode'),
-            'X-MeSomb-TrxID' => $this->paymentModel->id,
+            'X-MeSomb-TrxID' => $this->model->id,
         ];
 
         $response = Http::withHeaders($headers)
@@ -187,29 +187,38 @@ class Collect
             $this->handleException($response);
         }
 
-        $this->recordPayment($response->json(), $nonce);
+        $this->recordPayment((array) $response->json(), $nonce);
 
-        return $this->paymentModel;
+        return $this->model;
     }
 
     /**
-     * Record Response to DATABAase.
+     * Record Response to Databaase.
      *
-     * @param  array|object  $response
+     * @param  array  $response
      */
     protected function recordPayment($response, string $nonce): void
     {
         $data = Arr::only((array) $response, ['status', 'success', 'message']);
 
-        $this->paymentModel->update($data);
+        $this->model->update($data);
 
-        $this->recordTransaction($response, $this->paymentModel, $nonce);
+        $this->recordTransaction($response, $this->model, $nonce);
     }
 
     /**
      * Details on the customer performing the payment. This will help MeSomb to build for you analytics based on customer (Example: Top N customers)
      *
-     * @param  array<string, string>  $customer  = {'email': string, 'phone': string, 'town': string, 'region': string, 'country': string, 'first_name': string, 'last_name': string, 'address': string
+     * @param  array{
+     *      email: string,
+     *      phone: string,
+     *      town: string,
+     *      region: string,
+     *      country: string,
+     *      first_name: string,
+     *      last_name: string,
+     *      address: string
+     *  }  $customer
      */
     public function setCustomer(array $customer): void
     {
@@ -219,7 +228,7 @@ class Collect
     /**
      * Location for where the transaction was done. This will help MeSomb to build for you location based analytics based on customer (Example: transactions per region)
      *
-     * @param  array<string, string>  $location  {'town': string, 'region': string, 'country': string}
+     * @param  array{town: string, region: string, country: string}  $location
      */
     public function setLocation(array $location): void
     {
@@ -229,7 +238,7 @@ class Collect
     /**
      * Give details on the product purchase will help for product-based analytics
      *
-     * @param  array  $product  {'id': string, 'name': string, 'category': string }
+     * @param  array{id: string, name: string, category: string }  $product
      * @return void
      */
     public function setProduct(array $product)
